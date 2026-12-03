@@ -32,3 +32,7 @@ Pull requests are welcome for the generator, validation, CI and docs.
 ```bash
 node scripts/build-from-site.mjs <firmable-developer>/content/marketplace/items .
 ```
+
+## Before you open a pull request
+
+Run `node scripts/validate.mjs`. It checks the plugin layout and exits non-zero with one line per problem.

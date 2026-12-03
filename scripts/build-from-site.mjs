@@ -5,6 +5,18 @@ import path from "node:path";
 
 const [itemsDir, repoDir] = process.argv.slice(2);
 
+const usage = "usage: node scripts/build-from-site.mjs <items-dir> <repo-dir>";
+if (!itemsDir || !repoDir) {
+  console.error(usage);
+  process.exit(2);
+}
+for (const [label, dir] of [["<items-dir>", itemsDir], ["<repo-dir>", repoDir]]) {
+  if (!fs.existsSync(dir) || !fs.statSync(dir).isDirectory()) {
+    console.error(`${label} is not a directory: ${dir}`);
+    process.exit(2);
+  }
+}
+
 const groups = {
   "firmable-account-intel": {
     description: "Research, brief and expand accounts with Firmable data: briefs, meeting prep, tech stacks, buying committees, expansion signals and job changes.",

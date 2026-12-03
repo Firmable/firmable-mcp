@@ -18,6 +18,7 @@ The 22 GTM skills published on the [Firmable developer marketplace](https://deve
 - [Use the skills in other tools](#use-the-skills-in-other-tools)
 - [Repository layout](#repository-layout)
 - [Keeping the repo in sync](#keeping-the-repo-in-sync)
+- [Contributing](#contributing)
 - [Links](#links)
 - [License](#license)
 
@@ -169,6 +170,7 @@ gtm-skills/
 │   ├── build-from-site.mjs        regenerates plugins, marketplace.json and this README
 │   └── readme.template.md         the README text, with placeholders for the generated tables
 ├── assets/banner.png              README banner
+├── CONTRIBUTING.md                what is generated and where to change it
 ├── LICENSE                        MIT license
 └── README.md                      generated, do not edit by hand
 ```
@@ -182,6 +184,10 @@ node scripts/build-from-site.mjs <firmable-developer>/content/marketplace/items 
 ```
 
 The script rewrites `plugins/`, `.claude-plugin/marketplace.json` and `README.md`. It stops if a skill is missing from a plugin group or the total is not 22. To change the README wording, edit `scripts/readme.template.md`, not `README.md`.
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for which files are generated, where to propose a change to a skill, and what belongs in this repo.
 
 ## Links
 

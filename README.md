@@ -183,7 +183,7 @@ The skill text is generated from `content/marketplace/items` in [Firmable/firmab
 node scripts/build-from-site.mjs <firmable-developer>/content/marketplace/items .
 ```
 
-The script rewrites `plugins/`, `.claude-plugin/marketplace.json` and `README.md`. It stops if a skill is missing from a plugin group or the total is not 22. To change the README wording, edit `scripts/readme.template.md`, not `README.md`.
+The script rewrites `plugins/`, `.claude-plugin/marketplace.json` and `README.md`. It stops if a skill is missing from a plugin group or a group names a skill that is not in the items directory. To change the README wording, edit `scripts/readme.template.md`, not `README.md`.
 
 ## Contributing
 

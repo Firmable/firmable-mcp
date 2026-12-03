@@ -43,7 +43,7 @@ const items = Object.fromEntries(
 const grouped = Object.values(groups).flatMap((g) => g.slugs);
 const missing = Object.keys(items).filter((s) => !grouped.includes(s));
 const unknown = grouped.filter((s) => !items[s]);
-if (missing.length || unknown.length || grouped.length !== 22) {
+if (missing.length || unknown.length) {
   throw new Error(`grouping mismatch: missing=${missing} unknown=${unknown} count=${grouped.length}`);
 }
 

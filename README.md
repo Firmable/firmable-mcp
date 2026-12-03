@@ -105,14 +105,14 @@ Find and reach the right accounts and people: lookalikes, ABM lists, hiring sign
 
 | Skill | What it does | Marketplace page |
 | --- | --- | --- |
-| [ABM Lookalike Targeting](plugins/firmable-prospecting/skills/abm-lookalike-targeting/SKILL.md) | Build a tiered ABM target list from your best customers. Takes the top closed-won accounts and expands each into lookalike companies. | [View](https://developer.firmable.ai/marketplace/account-research) |
+| [ABM Lookalike Targeting](plugins/firmable-prospecting/skills/abm-lookalike-targeting/SKILL.md) | Build a tiered ABM target list from your best customers. Takes the top closed-won accounts and expands each into lookalike companies. | [View](https://developer.firmable.ai/marketplace/abm-lookalike-targeting) |
 | [Build Prospecting List](plugins/firmable-prospecting/skills/build-prospecting-list/SKILL.md) | Build and save a targeted account list from Firmable's database by industry, size, location and more. | [View](https://developer.firmable.ai/marketplace/build-prospecting-list) |
 | [Find Lookalike Accounts](plugins/firmable-prospecting/skills/find-lookalike-accounts/SKILL.md) | Find more companies like a strong customer or recent win, using Firmable's similarity engine. | [View](https://developer.firmable.ai/marketplace/find-lookalike-accounts) |
 | [Hiring-Based Sales Motion](plugins/firmable-prospecting/skills/hiring-based-sales-motion/SKILL.md) | Find companies hiring for roles that signal they need what you sell, an active buying motion without waiting for signal agents. | [View](https://developer.firmable.ai/marketplace/hiring-based-sales-motion) |
 | [Low-Hanging Fruit Finder](plugins/firmable-prospecting/skills/low-hanging-fruit-finder/SKILL.md) | Pick the easiest, highest-fit wins to work first, from a list or a segment. | [View](https://developer.firmable.ai/marketplace/low-hanging-fruit-finder) |
 | [Recommend Contacts](plugins/firmable-prospecting/skills/recommend-contacts/SKILL.md) | Get a shortlist of the right people to contact at an account, by seniority and department, matched to what you sell. | [View](https://developer.firmable.ai/marketplace/recommend-contacts) |
 | [Persona Coverage Audit](plugins/firmable-prospecting/skills/persona-coverage-audit/SKILL.md) | Builds an accounts-by-personas coverage matrix so gaps are obvious at a glance instead of buried in a spreadsheet. | [View](https://developer.firmable.ai/marketplace/persona-coverage-audit) |
-| [Personalized Outreach Draft](plugins/firmable-prospecting/skills/personalized-outreach/SKILL.md) | Draft a personalized first-touch message grounded in real company and contact context. | [View](https://developer.firmable.ai/marketplace/personalised-outreach) |
+| [Personalized Outreach Draft](plugins/firmable-prospecting/skills/personalized-outreach/SKILL.md) | Draft a personalized first-touch message grounded in real company and contact context. | [View](https://developer.firmable.ai/marketplace/personalized-outreach) |
 
 ### `firmable-crm-hygiene`
 

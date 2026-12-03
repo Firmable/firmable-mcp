@@ -24,6 +24,13 @@ const groups = {
   },
 };
 
+// Upstream item slugs that differ from the public marketplace page slug. The upstream
+// slug stays the lookup key in the groups below; only the README link uses the public one.
+const publicSlugs = {
+  "account-research": "abm-lookalike-targeting",
+  "personalised-outreach": "personalized-outreach",
+};
+
 const yamlQuote = (s) => JSON.stringify(s); // a JSON string is a valid double-quoted YAML scalar
 
 const items = Object.fromEntries(
@@ -78,7 +85,7 @@ for (const [plugin, g] of Object.entries(groups)) {
     const sdir = path.join(pdir, "skills", name);
     fs.mkdirSync(sdir, { recursive: true });
     fs.writeFileSync(path.join(sdir, "SKILL.md"), skill);
-    pluginRows.push(`| [${item.name}](plugins/${plugin}/skills/${name}/SKILL.md) | ${item.summary} | [View](https://developer.firmable.ai/marketplace/${slug}) |`);
+    pluginRows.push(`| [${item.name}](plugins/${plugin}/skills/${name}/SKILL.md) | ${item.summary} | [View](https://developer.firmable.ai/marketplace/${publicSlugs[slug] ?? slug}) |`);
   }
   readmeSections.push(
     `### \`${plugin}\`\n\n${g.description}\n\n| Skill | What it does | Marketplace page |\n| --- | --- | --- |\n${pluginRows.join("\n")}`,

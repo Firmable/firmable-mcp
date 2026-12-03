@@ -25,6 +25,13 @@ The {{SKILL_COUNT}} GTM skills published on the [Firmable developer marketplace]
 ## Get started in three steps
 
 1. **Connect the Firmable MCP.** In Claude, open Settings, then Connectors, and add a custom connector named Firmable with the URL `https://agents.firmable.com/developer/mcp`. Sign in with OAuth, or send a developer key as the header `Authorization: Bearer <your key>`. Keys are free at [platform.firmable.com](https://platform.firmable.com/sign-up). Other tools, such as ChatGPT and Cursor, are covered on the [Firmable MCP page](https://developer.firmable.ai/products/mcp#setup).
+
+   The skills do nothing useful until the MCP is connected. Claude and developer tools need an MCP URL and Client ID. Setup guides:
+
+   - [Claude](https://docs.firmable.com/mcp/claude)
+   - [Developer tools](https://docs.firmable.com/mcp/developer-tools) (Cursor, Claude Code, Windsurf, Codex)
+   - [Where to find the MCP URL and Client ID](https://docs.firmable.com/mcp/credentials)
+
 2. **Add the marketplace in Claude Code.** For any other tool, skip to [Use the skills in other tools](#use-the-skills-in-other-tools).
 
    ```

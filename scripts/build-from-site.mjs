@@ -56,7 +56,19 @@ for (const [plugin, g] of Object.entries(groups)) {
   fs.mkdirSync(path.join(pdir, ".claude-plugin"), { recursive: true });
   fs.writeFileSync(
     path.join(pdir, ".claude-plugin", "plugin.json"),
-    JSON.stringify({ name: plugin, version: "1.0.0", description: g.description, author: { name: "Firmable" } }, null, 2) + "\n",
+    JSON.stringify(
+      {
+        name: plugin,
+        version: "1.0.0",
+        description: g.description,
+        author: { name: "Firmable" },
+        homepage: "https://developer.firmable.ai/marketplace",
+        repository: "https://github.com/Firmable/gtm-skills",
+        license: "MIT",
+      },
+      null,
+      2,
+    ) + "\n",
   );
   marketplace.plugins.push({ name: plugin, source: `./plugins/${plugin}`, description: g.description });
 

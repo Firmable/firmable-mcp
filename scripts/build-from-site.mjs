@@ -5,6 +5,18 @@ import path from "node:path";
 
 const [itemsDir, repoDir] = process.argv.slice(2);
 
+const usage = "usage: node scripts/build-from-site.mjs <items-dir> <repo-dir>";
+if (!itemsDir || !repoDir) {
+  console.error(usage);
+  process.exit(2);
+}
+for (const [label, dir] of [["<items-dir>", itemsDir], ["<repo-dir>", repoDir]]) {
+  if (!fs.existsSync(dir) || !fs.statSync(dir).isDirectory()) {
+    console.error(`${label} is not a directory: ${dir}`);
+    process.exit(2);
+  }
+}
+
 const groups = {
   "firmable-account-intel": {
     description: "Research, brief and expand accounts with Firmable data: briefs, meeting prep, tech stacks, buying committees, expansion signals and job changes.",
@@ -24,6 +36,13 @@ const groups = {
   },
 };
 
+// Upstream item slugs that differ from the public marketplace page slug. The upstream
+// slug stays the lookup key in the groups below; only the README link uses the public one.
+const publicSlugs = {
+  "account-research": "abm-lookalike-targeting",
+  "personalised-outreach": "personalized-outreach",
+};
+
 const yamlQuote = (s) => JSON.stringify(s); // a JSON string is a valid double-quoted YAML scalar
 
 const items = Object.fromEntries(
@@ -36,7 +55,7 @@ const items = Object.fromEntries(
 const grouped = Object.values(groups).flatMap((g) => g.slugs);
 const missing = Object.keys(items).filter((s) => !grouped.includes(s));
 const unknown = grouped.filter((s) => !items[s]);
-if (missing.length || unknown.length || grouped.length !== 22) {
+if (missing.length || unknown.length) {
   throw new Error(`grouping mismatch: missing=${missing} unknown=${unknown} count=${grouped.length}`);
 }
 
@@ -56,7 +75,12 @@ for (const [plugin, g] of Object.entries(groups)) {
   fs.mkdirSync(path.join(pdir, ".claude-plugin"), { recursive: true });
   fs.writeFileSync(
     path.join(pdir, ".claude-plugin", "plugin.json"),
-    JSON.stringify({ name: plugin, version: "1.0.0", description: g.description, author: { name: "Firmable" } }, null, 2) + "\n",
+    JSON.stringify({ name: plugin, version: "1.0.0", description: g.description,
+      author: { name: "Firmable" },
+      homepage: "https://developer.firmable.ai/marketplace",
+      repository: "https://github.com/Firmable/gtm-skills",
+      license: "MIT",
+    }, null, 2) + "\n",
   );
   marketplace.plugins.push({ name: plugin, source: `./plugins/${plugin}`, description: g.description });
 
@@ -78,7 +102,7 @@ for (const [plugin, g] of Object.entries(groups)) {
     const sdir = path.join(pdir, "skills", name);
     fs.mkdirSync(sdir, { recursive: true });
     fs.writeFileSync(path.join(sdir, "SKILL.md"), skill);
-    pluginRows.push(`| [${item.name}](plugins/${plugin}/skills/${name}/SKILL.md) | ${item.summary} | [View](https://developer.firmable.ai/marketplace/${slug}) |`);
+    pluginRows.push(`| [${item.name}](plugins/${plugin}/skills/${name}/SKILL.md) | ${item.summary} | [View](https://developer.firmable.ai/marketplace/${publicSlugs[slug] ?? slug}) |`);
   }
   readmeSections.push(
     `### \`${plugin}\`\n\n${g.description}\n\n| Skill | What it does | Marketplace page |\n| --- | --- | --- |\n${pluginRows.join("\n")}`,
